@@ -1,0 +1,51 @@
+# Maven
+target/
+*.jar
+*.war
+.m2/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+API_DOCUMENTATION.md
+SAMPLE_REQUESTS.md
+QUICKSTART.md
+DOCKER_GUIDE.md
+DOCKER_QUICK.md
+FILE_INDEX.md
+PROJECT_COMPLETION_SUMMARY.md
+
+# ConfigFiles
+*.md
+docker-compose*.yml
+Dockerfile
+.dockerignore
+Makefile
+
+# Node (if any frontend)
+node_modules/
+npm-debug.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Database
+*.db
+*.sqlite
+
+# Environment
+.env
+.env.local

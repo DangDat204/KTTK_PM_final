@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: license-plate-recognition-ms
+  datasource:
+    url: jdbc:mysql://localhost:3307/lprms_db
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  jackson:
+    serialization:
+      indent-output: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api

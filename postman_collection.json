@@ -1,0 +1,367 @@
+{
+  "info": {
+    "name": "License Plate Recognition Model Management System",
+    "description": "Complete API collection for LPRMS Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Models",
+      "item": [
+        {
+          "name": "Get All Models",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/models",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "models"]
+            }
+          }
+        },
+        {
+          "name": "Get Model by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/models/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "models", "1"]
+            }
+          }
+        },
+        {
+          "name": "Create Model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenMoHinh\": \"YOLOv8 License Plate Detector\",\n  \"kienTruc\": \"YOLOv8 Deep Learning Architecture\",\n  \"phienBan\": \"1.0\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/models",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "models"]
+            }
+          }
+        },
+        {
+          "name": "Update Model",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenMoHinh\": \"Updated YOLOv8 Model\",\n  \"kienTruc\": \"YOLOv8-Large Architecture\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/models/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "models", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Model",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/models/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "models", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Datasets",
+      "item": [
+        {
+          "name": "Get All Datasets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/datasets",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "datasets"]
+            }
+          }
+        },
+        {
+          "name": "Create Dataset 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bienSo\": \"30A12345\",\n  \"moTa\": \"License plate image 1\",\n  \"imageFile\": \"/images/plate1.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/datasets",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "datasets"]
+            }
+          }
+        },
+        {
+          "name": "Create Dataset 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bienSo\": \"30B98765\",\n  \"moTa\": \"License plate image 2\",\n  \"imageFile\": \"/images/plate2.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/datasets",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "datasets"]
+            }
+          }
+        },
+        {
+          "name": "Create Dataset 3",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bienSo\": \"51C54321\",\n  \"moTa\": \"License plate image 3\",\n  \"imageFile\": \"/images/plate3.jpg\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/datasets",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "datasets"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Violation Types",
+      "item": [
+        {
+          "name": "Get All Violation Types",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/violation-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "violation-types"]
+            }
+          }
+        },
+        {
+          "name": "Create Violation Type 1",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenLoai\": \"Speeding\",\n  \"mucPhat\": 500000,\n  \"moTa\": \"Exceeded speed limit by more than 10 km/h\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/violation-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "violation-types"]
+            }
+          }
+        },
+        {
+          "name": "Create Violation Type 2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tenLoai\": \"Running Red Light\",\n  \"mucPhat\": 600000,\n  \"moTa\": \"Crossed intersection on red light\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/violation-types",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "violation-types"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Training",
+      "item": [
+        {
+          "name": "Start Training",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelId\": 1,\n  \"datasetIds\": [1, 2, 3],\n  \"batchSize\": 32,\n  \"epochs\": 50\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/training/start",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "training", "start"]
+            }
+          }
+        },
+        {
+          "name": "Get Training History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/training/history/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "training", "history", "1"]
+            }
+          }
+        },
+        {
+          "name": "Save Model Version",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/training/save/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "training", "save", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recognition",
+      "item": [
+        {
+          "name": "Perform Recognition",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modelId\": 1\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/training/recognition",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "training", "recognition"]
+            }
+          }
+        },
+        {
+          "name": "Get All Recognition Results",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/recognition-results",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "recognition-results"]
+            }
+          }
+        },
+        {
+          "name": "Get Recognition Results by Model",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/recognition-results/by-model/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["api", "recognition-results", "by-model", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
