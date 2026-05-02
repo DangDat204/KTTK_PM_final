@@ -52,6 +52,16 @@ public class TrainingController {
         List<TrainingConfig> history = trainingService.getTrainingHistory(modelId);
         return ResponseEntity.ok(history);
     }
+
+    /**
+     * GET /training/history-detailed/{modelId}
+     * Get training history with detailed results for a model
+     */
+    @GetMapping("/history-detailed/{modelId}")
+    public ResponseEntity<List<Map<String, Object>>> getTrainingHistoryDetailed(@PathVariable Long modelId) {
+        List<Map<String, Object>> history = trainingService.getTrainingHistoryDetailed(modelId);
+        return ResponseEntity.ok(history);
+    }
     
     /**
      * POST /training/save/{trainingResultId}

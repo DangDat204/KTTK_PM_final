@@ -81,6 +81,10 @@ export default function Home() {
     navigate('/training', { state: { selectedModel: model } });
   };
 
+  const handleViewHistory = (model) => {
+    navigate(`/training-history/${model.id}`);
+  };
+
   if (loading) {
     return <div className="loading">⏳ Đang tải...</div>;
   }
@@ -140,6 +144,12 @@ export default function Home() {
                       onClick={() => handleTrainModel(model)}
                     >
                       🚀 Train
+                    </button>
+                    <button 
+                      className="btn-history"
+                      onClick={() => handleViewHistory(model)}
+                    >
+                      📋 Lịch sử
                     </button>
                     <button 
                       className="btn-delete"

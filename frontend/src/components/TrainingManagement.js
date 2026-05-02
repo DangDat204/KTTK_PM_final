@@ -8,7 +8,6 @@ export default function TrainingManagement() {
   const navigate = useNavigate();
   const [models, setModels] = useState([]);
   const [datasets, setDatasets] = useState([]);
-  const [trainingHistory, setTrainingHistory] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedModelId, setSelectedModelId] = useState('');
   const [selectedDatasets, setSelectedDatasets] = useState([]);
@@ -27,12 +26,6 @@ export default function TrainingManagement() {
     }
   }, []);
 
-  useEffect(() => {
-    if (selectedModelId) {
-      fetchTrainingHistory(selectedModelId);
-    }
-  }, [selectedModelId]);
-
   const fetchData = async () => {
     try {
       setLoading(true);
@@ -47,15 +40,6 @@ export default function TrainingManagement() {
       setError('Không thể tải dữ liệu');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const fetchTrainingHistory = async (modelId) => {
-    try {
-      const response = await axios.get(`${API_URL}/training/history/${modelId}`);
-      setTrainingHistory(Array.isArray(response.data) ? response.data : []);
-    } catch (error) {
-      console.error('Error fetching training history:', error);
     }
   };
 
@@ -87,7 +71,6 @@ export default function TrainingManagement() {
         epochs: parseInt(epochs)
       });
       setLastResult(response.data);
-      fetchTrainingHistory(selectedModelId);
       fetchData();
     } catch (error) {
       console.error('Error starting training:', error);
@@ -109,7 +92,6 @@ export default function TrainingManagement() {
       setError('');
       alert('✅ Kết quả đã lưu thành công!');
       fetchData();
-      fetchTrainingHistory(selectedModelId);
       setLastResult(null);
     } catch (error) {
       console.error('Error saving model version:', error);
@@ -239,43 +221,6 @@ export default function TrainingManagement() {
           </div>
         )}
       </div>
-
-      {/* Training History */}
-      {trainingHistory.length > 0 && (
-        <div className="training-history">
-          <h3>📋 Lịch sử huấn luyện</h3>
-          <table>
-            <thead>
-              <tr>
-                <th>STT</th>
-                <th>Tên mô hình</th>
-                <th>Trạng thái</th>
-                <th>Batch Size</th>
-                <th>Epochs</th>
-                <th>Accuracy</th>
-                <th>Precision</th>
-              </tr>
-            </thead>
-            <tbody>
-              {trainingHistory.map((config, idx) => (
-                <tr key={config.id}>
-                  <td>{idx + 1}</td>
-                  <td>{config.moHinh?.tenMoHinh || 'N/A'}</td>
-                  <td>
-                    <span className={`badge badge-${config.trangThai.toLowerCase()}`}>
-                      {config.trangThai}
-                    </span>
-                  </td>
-                  <td>{config.batchSize}</td>
-                  <td>{config.epochs}</td>
-                  <td>{config.trainingResult?.accuracy?.toFixed(2)}% || '-'</td>
-                  <td>{config.trainingResult?.precision?.toFixed(2)}% || '-'</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
     </div>
   );
 }

@@ -120,6 +120,22 @@
   background-color: #5568d3;
 }
 
+.btn-history {
+  padding: 0.5rem 1rem;
+  background-color: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-history:hover {
+  background-color: #138496;
+}
+
 .btn-delete {
   padding: 0.5rem 0.8rem;
   background-color: #dc3545;

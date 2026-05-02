@@ -7,9 +7,7 @@ import com.lprms.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Random;
+import java.util.*;
 
 @Service
 @RequiredArgsConstructor
@@ -23,7 +21,8 @@ public class TrainingService {
     private final Random random = new Random();
     
     /**
-     * Start training simulation
+     * Start training simulation - ONLY creates TrainingConfig and TrainingResult
+     * Does NOT update Model - only updates when user clicks "Save"
      */
     public TrainingResult startTraining(Long modelId, List<Long> datasetIds, Integer batchSize, Integer epochs) {
         // 1. Get model
@@ -75,14 +74,9 @@ public class TrainingService {
         
         TrainingResult savedResult = trainingResultRepository.save(result);
         
-        // 7. Update Model: doChinhXac & trangThai = TRAINED
-        model.setDoChinhXac(accuracy);
-        model.setTrangThai(ModelStatus.TRAINED);
-        modelRepository.save(model);
-        
-        // 8. Update TrainingConfig: trangThai = DONE
-        savedConfig.setTrangThai(TrainingStatus.DONE);
-        trainingConfigRepository.save(savedConfig);
+        // NOTE: Model is NOT updated here
+        // Model will be updated when user clicks "Save" (saveModelVersion method)
+        // TrainingConfig status stays RUNNING until user saves
         
         return savedResult;
     }
@@ -95,7 +89,8 @@ public class TrainingService {
     }
     
     /**
-     * Save model version
+     * Save model version AND update model accuracy/status
+     * This is called when user clicks "Save" button
      */
     public Model saveModelVersion(Long trainingResultId) {
         TrainingResult result = trainingResultRepository.findById(trainingResultId)
@@ -104,12 +99,61 @@ public class TrainingService {
         TrainingConfig config = result.getTrainingConfig();
         Model model = config.getMoHinh();
         
-        // Increment version: V1.0 → V1.1
+        // 1. Update Model: doChinhXac & trangThai = TRAINED
+        model.setDoChinhXac(result.getAccuracy());
+        model.setTrangThai(ModelStatus.TRAINED);
+        
+        // 2. Increment version: V1.0 → V1.1
         String currentVersion = model.getPhienBan();
         String newVersion = incrementVersion(currentVersion);
         model.setPhienBan(newVersion);
         
-        return modelRepository.save(model);
+        // 3. Save updated Model
+        Model savedModel = modelRepository.save(model);
+        
+        // 4. Update TrainingConfig: trangThai = DONE (mark as saved)
+        config.setTrangThai(TrainingStatus.DONE);
+        trainingConfigRepository.save(config);
+        
+        return savedModel;
+    }
+    
+    /**
+     * Get training history with detailed results for a model
+     */
+    public List<Map<String, Object>> getTrainingHistoryDetailed(Long modelId) {
+        List<TrainingConfig> configs = trainingConfigRepository.findByMoHinhId(modelId);
+        List<Map<String, Object>> result = new ArrayList<>();
+        
+        for (TrainingConfig config : configs) {
+            Map<String, Object> item = new HashMap<>();
+            item.put("id", config.getId());
+            item.put("trangThai", config.getTrangThai());
+            item.put("batchSize", config.getBatchSize());
+            item.put("epochs", config.getEpochs());
+            item.put("soLuongMau", config.getSoLuongMau());
+            item.put("earlyStopping", config.getEarlyStopping());
+            
+            // Add TrainingResult details if available
+            if (config.getTrainingResult() != null) {
+                TrainingResult tr = config.getTrainingResult();
+                item.put("accuracy", tr.getAccuracy());
+                item.put("precision", tr.getPrecision());
+                item.put("lossStart", tr.getLossStart());
+                item.put("lossEnd", tr.getLossEnd());
+                item.put("trainingTime", tr.getTime());
+            } else {
+                item.put("accuracy", null);
+                item.put("precision", null);
+                item.put("lossStart", null);
+                item.put("lossEnd", null);
+                item.put("trainingTime", null);
+            }
+            
+            result.add(item);
+        }
+        
+        return result;
     }
     
     /**
