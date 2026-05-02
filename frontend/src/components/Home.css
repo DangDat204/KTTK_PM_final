@@ -22,6 +22,12 @@
   font-size: 2rem;
 }
 
+.header-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
 .btn-create {
   padding: 0.8rem 1.5rem;
   background-color: #fff;
@@ -36,6 +42,23 @@
 
 .btn-create:hover {
   background-color: #f0f0f0;
+  transform: scale(1.05);
+}
+
+.btn-statistics {
+  padding: 0.8rem 1.5rem;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.btn-statistics:hover {
+  background-color: #45a049;
   transform: scale(1.05);
 }
 
@@ -300,6 +323,20 @@
     gap: 1rem;
   }
 
+  .home-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .header-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .btn-create,
+  .btn-statistics {
+    width: 100%;
+  }
+
   .models-table th,
   .models-table td {
     padding: 0.75rem;
@@ -307,7 +344,8 @@
   }
 
   .btn-train,
-  .btn-delete {
+  .btn-delete,
+  .btn-history {
     padding: 0.4rem 0.6rem;
     font-size: 0.85rem;
   }

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import TrainingManagement from './components/TrainingManagement';
 import TrainingHistory from './components/TrainingHistory';
+import ViolationStatistics from './components/ViolationStatistics';
 import Home from './components/Home';
 import './App.css';
 
@@ -38,6 +39,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/training" element={<TrainingManagement />} />
             <Route path="/training-history/:modelId" element={<TrainingHistory />} />
+            <Route path="/violation-statistics" element={<ViolationStatistics />} />
           </Routes>
         </main>
 

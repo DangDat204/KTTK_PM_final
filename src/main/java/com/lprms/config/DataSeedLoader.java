@@ -1,13 +1,13 @@
 package com.lprms.config;
 
-import com.lprms.entity.Dataset;
-import com.lprms.entity.Model;
+import com.lprms.entity.*;
 import com.lprms.entity.enums.ModelStatus;
-import com.lprms.repository.DatasetRepository;
-import com.lprms.repository.ModelRepository;
+import com.lprms.repository.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
 
 @Component
 @RequiredArgsConstructor
@@ -15,6 +15,8 @@ public class DataSeedLoader implements CommandLineRunner {
 
     private final DatasetRepository datasetRepository;
     private final ModelRepository modelRepository;
+    private final ViolationTypeRepository violationTypeRepository;
+    private final RecognitionResultRepository recognitionResultRepository;
 
     @Override
     public void run(String... args) throws Exception {
@@ -26,6 +28,16 @@ public class DataSeedLoader implements CommandLineRunner {
         // Check if models already exist
         if (modelRepository.count() == 0) {
             createSampleModels();
+        }
+
+        // Check if violation types already exist
+        if (violationTypeRepository.count() == 0) {
+            createSampleViolationTypes();
+        }
+
+        // Check if recognition results already exist
+        if (recognitionResultRepository.count() == 0) {
+            createSampleRecognitionResults();
         }
     }
 
@@ -132,5 +144,114 @@ public class DataSeedLoader implements CommandLineRunner {
         modelRepository.save(model3);
 
         System.out.println("✅ Sample models created successfully!");
+    }
+
+    private void createSampleViolationTypes() {
+        // Violation Type 1
+        ViolationType vt1 = new ViolationType();
+        vt1.setTenLoai("Lắn vạch");
+        vt1.setMucPhat(1000000L); // 1 triệu
+        violationTypeRepository.save(vt1);
+
+        // Violation Type 2
+        ViolationType vt2 = new ViolationType();
+        vt2.setTenLoai("Vượt đèn đỏ");
+        vt2.setMucPhat(2000000L); // 2 triệu
+        violationTypeRepository.save(vt2);
+
+        // Violation Type 3
+        ViolationType vt3 = new ViolationType();
+        vt3.setTenLoai("Chạy quá tốc độ");
+        vt3.setMucPhat(1500000L); // 1.5 triệu
+        violationTypeRepository.save(vt3);
+
+        // Violation Type 4
+        ViolationType vt4 = new ViolationType();
+        vt4.setTenLoai("Đỗ xe sai quy định");
+        vt4.setMucPhat(500000L); // 500k
+        violationTypeRepository.save(vt4);
+
+        System.out.println("✅ Sample violation types created successfully!");
+    }
+
+    private void createSampleRecognitionResults() {
+        // Get violation types
+        ViolationType vt1 = violationTypeRepository.findAll().get(0);
+        ViolationType vt2 = violationTypeRepository.findAll().get(1);
+        ViolationType vt3 = violationTypeRepository.findAll().get(2);
+
+        // Recognition Result 1 - 29-CD with violation
+        RecognitionResult rr1 = new RecognitionResult();
+        rr1.setLicensePlate("29-CD");
+        rr1.setRecognitionDate(LocalDate.of(2025, 5, 15));
+        rr1.setStatus("detected");
+        rr1.setImageUrl("/images/recognition/29cd_001.jpg");
+        rr1.setViolationType(vt1);
+        rr1.setVerificationStatus("verified");
+        rr1.setPenaltyAmount(1000000L);
+        rr1.setNotes("Phát hiện vi phạm tại giao lộ Hai Bà Trưng - Hàng Bài");
+        recognitionResultRepository.save(rr1);
+
+        // Recognition Result 2 - 29-CD with violation
+        RecognitionResult rr2 = new RecognitionResult();
+        rr2.setLicensePlate("29-CD");
+        rr2.setRecognitionDate(LocalDate.of(2025, 6, 2));
+        rr2.setStatus("detected");
+        rr2.setImageUrl("/images/recognition/29cd_002.jpg");
+        rr2.setViolationType(vt2);
+        rr2.setVerificationStatus("unverified");
+        rr2.setPenaltyAmount(2000000L);
+        rr2.setNotes("Phát hiện vi phạm tại Ngã Tư Sở");
+        recognitionResultRepository.save(rr2);
+
+        // Recognition Result 3 - 30-AB with violation
+        RecognitionResult rr3 = new RecognitionResult();
+        rr3.setLicensePlate("30-AB");
+        rr3.setRecognitionDate(LocalDate.of(2025, 5, 20));
+        rr3.setStatus("detected");
+        rr3.setImageUrl("/images/recognition/30ab_001.jpg");
+        rr3.setViolationType(vt3);
+        rr3.setVerificationStatus("verified");
+        rr3.setPenaltyAmount(1500000L);
+        rr3.setNotes("Phát hiện vi phạm tại Đình Thôn");
+        recognitionResultRepository.save(rr3);
+
+        // Recognition Result 4 - 30-AB with violation
+        RecognitionResult rr4 = new RecognitionResult();
+        rr4.setLicensePlate("30-AB");
+        rr4.setRecognitionDate(LocalDate.of(2025, 5, 25));
+        rr4.setStatus("detected");
+        rr4.setImageUrl("/images/recognition/30ab_002.jpg");
+        rr4.setViolationType(vt1);
+        rr4.setVerificationStatus("verified");
+        rr4.setPenaltyAmount(1000000L);
+        rr4.setNotes("Phát hiện vi phạm tại Phố Huế");
+        recognitionResultRepository.save(rr4);
+
+        // Recognition Result 5 - 36-EF clean
+        RecognitionResult rr5 = new RecognitionResult();
+        rr5.setLicensePlate("36-EF");
+        rr5.setRecognitionDate(LocalDate.of(2025, 5, 18));
+        rr5.setStatus("clean");
+        rr5.setImageUrl("/images/recognition/36ef_001.jpg");
+        rr5.setViolationType(null);
+        rr5.setVerificationStatus(null);
+        rr5.setPenaltyAmount(null);
+        rr5.setNotes("Không phát hiện vi phạm");
+        recognitionResultRepository.save(rr5);
+
+        // Recognition Result 6 - 51-GH with violation
+        RecognitionResult rr6 = new RecognitionResult();
+        rr6.setLicensePlate("51-GH");
+        rr6.setRecognitionDate(LocalDate.of(2025, 6, 5));
+        rr6.setStatus("detected");
+        rr6.setImageUrl("/images/recognition/51gh_001.jpg");
+        rr6.setViolationType(vt2);
+        rr6.setVerificationStatus("verified");
+        rr6.setPenaltyAmount(2000000L);
+        rr6.setNotes("Phát hiện vi phạm tại Q1, TPHCM");
+        recognitionResultRepository.save(rr6);
+
+        System.out.println("✅ Sample recognition results created successfully!");
     }
 }

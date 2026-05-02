@@ -85,6 +85,10 @@ export default function Home() {
     navigate(`/training-history/${model.id}`);
   };
 
+  const handleViewViolationStatistics = () => {
+    navigate('/violation-statistics');
+  };
+
   if (loading) {
     return <div className="loading">⏳ Đang tải...</div>;
   }
@@ -93,12 +97,20 @@ export default function Home() {
     <div className="home-container">
       <div className="home-header">
         <h1>📊 Danh sách Mô hình</h1>
-        <button 
-          className="btn-create"
-          onClick={() => setShowCreateModal(true)}
-        >
-          ➕ Tạo mô hình mới
-        </button>
+        <div className="header-buttons">
+          <button 
+            className="btn-create"
+            onClick={() => setShowCreateModal(true)}
+          >
+            ➕ Tạo mô hình mới
+          </button>
+          <button 
+            className="btn-statistics"
+            onClick={handleViewViolationStatistics}
+          >
+            📈 Thống kê mẫu vi phạm
+          </button>
+        </div>
       </div>
 
       {error && <div className="error-message">{error}</div>}

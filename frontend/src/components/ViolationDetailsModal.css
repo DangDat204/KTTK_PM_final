@@ -1,0 +1,256 @@
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Modal Content */
+.modal-content {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  max-width: 1000px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Modal Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 25px;
+  border-bottom: 2px solid #f0f0f0;
+  background-color: #f5f5f5;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  color: #333;
+}
+
+.btn-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.3s ease;
+}
+
+.btn-close:hover {
+  color: #333;
+}
+
+/* Modal Body */
+.modal-body {
+  padding: 25px;
+}
+
+.vehicle-info {
+  background-color: #f9f9f9;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  border-left: 4px solid #4facfe;
+}
+
+.vehicle-info p {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.license-plate {
+  background-color: #fff;
+  padding: 4px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  color: #c30000;
+  font-size: 18px;
+  display: inline-block;
+}
+
+/* Details Table */
+.violations-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.violations-detail-table thead {
+  background-color: #f0f0f0;
+}
+
+.violations-detail-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #ddd;
+}
+
+.violations-detail-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.violations-detail-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge.verified {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-badge.unverified {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.btn-image {
+  padding: 6px 12px;
+  background-color: #f0f0f0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-image:hover {
+  background-color: #e0e0e0;
+}
+
+.btn-action {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-action.verify {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.btn-action.verify:hover {
+  background-color: #e0a800;
+}
+
+.status-verified {
+  font-size: 18px;
+  color: #51cf66;
+  font-weight: bold;
+}
+
+.no-data {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+}
+
+/* Total Penalty */
+.total-penalty {
+  background-color: #f0f8ff;
+  padding: 15px;
+  border-radius: 6px;
+  border-left: 4px solid #ffc107;
+  text-align: right;
+}
+
+.total-penalty p {
+  margin: 0;
+  font-size: 16px;
+  color: #333;
+}
+
+.total-penalty strong {
+  font-size: 18px;
+  color: #c30000;
+}
+
+/* Modal Footer */
+.modal-footer {
+  padding: 15px 25px;
+  border-top: 2px solid #f0f0f0;
+  background-color: #f5f5f5;
+  text-align: right;
+}
+
+.btn-close-modal {
+  padding: 12px 24px;
+  background-color: #666;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-close-modal:hover {
+  background-color: #555;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 95%;
+  }
+
+  .violations-detail-table {
+    font-size: 11px;
+  }
+
+  .violations-detail-table th,
+  .violations-detail-table td {
+    padding: 8px;
+  }
+
+  .modal-header h2 {
+    font-size: 18px;
+  }
+
+  .modal-body {
+    padding: 15px;
+  }
+}
