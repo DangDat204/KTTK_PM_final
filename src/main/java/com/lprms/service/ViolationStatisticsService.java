@@ -15,9 +15,7 @@ public class ViolationStatisticsService {
     @Autowired
     private RecognitionResultRepository recognitionResultRepository;
 
-    /**
-     * Lấy thống kê tổng hợp vi phạm trong khoảng thời gian
-     */
+
     public Map<String, Object> getStatistics(LocalDate startDate, LocalDate endDate) {
         Long totalViolations = recognitionResultRepository.countViolationsBetween(startDate, endDate);
         Long verifiedViolations = recognitionResultRepository.countVerifiedViolationsBetween(startDate, endDate);

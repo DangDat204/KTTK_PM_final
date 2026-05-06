@@ -20,16 +20,12 @@ public class TrainingService {
     private final TrainingDatasetMappingRepository mappingRepository;
     private final Random random = new Random();
     
-    /**
-     * Start training simulation - ONLY creates TrainingConfig and TrainingResult
-     * Does NOT update Model - only updates when user clicks "Save"
-     */
+    
     public TrainingResult startTraining(Long modelId, List<Long> datasetIds, Integer batchSize, Integer epochs) {
-        // 1. Get model
+     
         Model model = modelRepository.findById(modelId)
                 .orElseThrow(() -> new RuntimeException("Model not found"));
         
-        // 2. Create TrainingConfig with status = RUNNING
         TrainingConfig config = new TrainingConfig();
         config.setMoHinh(model);
         config.setSoLuongMau(datasetIds.size());
@@ -40,7 +36,6 @@ public class TrainingService {
         
         TrainingConfig savedConfig = trainingConfigRepository.save(config);
         
-        // 3. Create dataset mappings
         for (Long datasetId : datasetIds) {
             Dataset dataset = datasetRepository.findById(datasetId)
                     .orElseThrow(() -> new RuntimeException("Dataset not found"));
@@ -51,20 +46,19 @@ public class TrainingService {
             mappingRepository.save(mapping);
         }
         
-        // 4. Simulate training (sleep + random generation)
         try {
             Thread.sleep(2000);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
         
-        // 5. Generate random training results
+        
         Double accuracy = 80.0 + (random.nextDouble() * 18); // 80-98
         Double lossStart = 0.5 + (random.nextDouble() * 0.5); // 0.5-1.0
         Double lossEnd = 0.1 + (random.nextDouble() * 0.2); // 0.1-0.3
         Double precision = 85.0 + (random.nextDouble() * 14); // 85-99
         
-        // 6. Save TrainingResult
+        
         TrainingResult result = new TrainingResult();
         result.setTrainingConfig(savedConfig);
         result.setAccuracy(accuracy);
@@ -74,16 +68,11 @@ public class TrainingService {
         
         TrainingResult savedResult = trainingResultRepository.save(result);
         
-        // NOTE: Model is NOT updated here
-        // Model will be updated when user clicks "Save" (saveModelVersion method)
-        // TrainingConfig status stays RUNNING until user saves
         
         return savedResult;
     }
     
-    /**
-     * Get training history for a model
-     */
+    
     public List<TrainingConfig> getTrainingHistory(Long modelId) {
         return trainingConfigRepository.findByMoHinhId(modelId);
     }
@@ -99,19 +88,17 @@ public class TrainingService {
         TrainingConfig config = result.getTrainingConfig();
         Model model = config.getMoHinh();
         
-        // 1. Update Model: doChinhXac & trangThai = TRAINED
+    
         model.setDoChinhXac(result.getAccuracy());
         model.setTrangThai(ModelStatus.TRAINED);
         
-        // 2. Increment version: V1.0 → V1.1
+       
         String currentVersion = model.getPhienBan();
         String newVersion = incrementVersion(currentVersion);
         model.setPhienBan(newVersion);
         
-        // 3. Save updated Model
         Model savedModel = modelRepository.save(model);
         
-        // 4. Update TrainingConfig: trangThai = DONE (mark as saved)
         config.setTrangThai(TrainingStatus.DONE);
         trainingConfigRepository.save(config);
         
